@@ -6,7 +6,7 @@
 
 Aurekai integration surface for Langchain.
 
-Status: planned
+Status: active
 Type: agent
 
 ## Core Template Set
