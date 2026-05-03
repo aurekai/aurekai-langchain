@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Aurekai proof-bundle-export via LangChain tool."""
+import subprocess
+from langchain_core.tools import tool
+
+
+@tool
+def aurekai_proof_bundle_export(output_path: str = "proof-bundle.tar.gz") -> str:
+    """Export a verifiable proof bundle of the current pipeline state."""
+    out = subprocess.run(
+        ["akai", "proof", "export", "--output", output_path],
+        capture_output=True, text=True
+    )
+    return out.stdout + out.stderr
+
+
+if __name__ == "__main__":
+    result = aurekai_proof_bundle_export.invoke({"output_path": "/tmp/aurekai-proof-bundle.tar.gz"})
+    print(result)
